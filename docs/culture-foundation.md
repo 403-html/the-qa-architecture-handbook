@@ -14,7 +14,7 @@ cause teams to become frustrated and customers to become dissatisfied. To
 prevent these problems, change the focus from the "QA phase" to "Quality all the
 way".
 
-### Key Points
+### 1.1.1 Key Points
 
 - **Quality is the responsibility of all persons**: All team members are
   responsible for the quality of the product. This includes developers, testers,
@@ -33,7 +33,7 @@ way".
   the product quality is high. You also have more confidence that you will have
   fewer defects and less rework.
 
-### Practical Steps
+### 1.1.2 Practical Steps
 
 - **Remove the silos between teams.** Make sure that teams work together and
   speak to each other.
@@ -54,7 +54,7 @@ in place of a blame culture. Open and honest feedback helps you find problems.
 It also helps you improve processes and learn. Make a workplace where people
 welcome feedback, give it in a constructive way, and use it to change things.
 
-### Key Points
+### 1.2.1 Key Points
 
 - **Give constructive feedback**: Give feedback with respect. Speak about
   behavior, processes, and results. Do not speak about the person. Make a safe
@@ -68,7 +68,7 @@ welcome feedback, give it in a constructive way, and use it to change things.
   Use surveys, retrospectives, one-on-one meetings, and other tools. Examine the
   feedback regularly and use it to improve.
 
-### Practical Steps
+### 1.2.2 Practical Steps
 
 - **Make clear channels and expectations for communication**
   - Make specific channels for feedback, for example regular meetings, online
@@ -110,7 +110,7 @@ are better. You can also measure progress and find areas to improve. Set clear
 goals, define key performance indicators (KPIs), and record metrics. Then you
 can monitor the health of processes and products.
 
-### Key Points
+### 1.4.1 Key Points
 
 - **Define clear goals**: Set goals for your team and projects that are
   specific, measurable, achievable, relevant, and time-bound (SMART). Make sure
@@ -144,7 +144,7 @@ can monitor the health of processes and products.
   satisfaction, engagement, retention, and other important indicators. Then you
   can make sure that your products give users what they need and expect.
 
-### Examples of Metrics
+### 1.4.2 Examples of Metrics
 
 - **Defect Density**: The number of defects in a specified period or project.
 - **Test Coverage**: The percentage of code that automated tests run. Coverage
@@ -180,7 +180,7 @@ and QAs must speak for quality. They must also show quality in their own work.
 When executives support quality work, this work gets the resources and priority
 that it needs.
 
-### Key Points
+### 1.5.1 Key Points
 
 - **Set the tone from the top**: Leaders and QAs must tell people clearly and
   regularly that quality is important. They must explain the quality vision of
@@ -206,7 +206,7 @@ A quality-first culture needs people with the correct skills and knowledge.
 People must learn all the time. Then they have the skills and knowledge to make
 quality a priority and to deliver it.
 
-### Key Points
+### 1.6.1 Key Points
 
 - **Give specific workshops and training**: Give regular training about quality
   topics. Make the training specific to each role. Topics can include the
@@ -228,7 +228,7 @@ When people do good quality work, recognize it and reward it. This makes people
 continue the correct behavior, and it makes quality part of the company culture.
 Celebrate the quality results of persons and of teams.
 
-### Key Points
+### 1.7.1 Key Points
 
 - **Put quality metrics in performance reviews**: Use quality metrics when you
   examine the performance of persons and teams. Then quality is an important
