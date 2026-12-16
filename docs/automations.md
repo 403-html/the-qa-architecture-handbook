@@ -285,6 +285,12 @@ Some common challenges and considerations include:
   - **Make each new test fail once** on purpose before you trust it.
   - **Review negative assertions** ("is hidden", "has no items"): check that
     they can fail when the element exists.
+- **Flaky tests**: Fix the cause, not the symptom. Common causes are actions
+  before the page is interactive, waiting for "network idle", listeners
+  registered after the action, and reads of eventually consistent data without
+  polling. Quarantine a test only with an owner and an end date, and count the
+  failures that quarantine hides. Measure your retry policy instead of assuming
+  one.
 - **Compliance**: Automations need to comply with regulatory requirements,
   security standards, and organizational policies. Teams need to ensure that
   automations meet compliance standards and do not introduce risks or
