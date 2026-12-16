@@ -40,6 +40,9 @@ customers. To avoid these pitfalls, it is crucial to shift the focus from the
   faster and reduce costs (yes, quality is also cost-effective).
 - **Implement a culture of continuous improvement** by collecting feedback,
   analyzing data and learning from mistakes.
+- **Keep tests next to the code they check.** Tests in a separate repository
+  learn about a change after it ships, so they follow the product instead of
+  guarding it. Tests in the same repository change in the same merge request.
 
 ## 1.2 From "Blame" to "Feedback"
 
