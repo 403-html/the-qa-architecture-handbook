@@ -50,6 +50,9 @@ potential problems. Here are some tips for effective exploratory testing:
 - **Automate where possible**: While human-driven testing is essential, look for
   opportunities to automate repetitive tasks and scenarios to increase
   efficiency and coverage.
+- **Reuse your automation tooling**: Seeding scripts, test users and network
+  capture scripts make exploratory sessions faster and repeatable, for example
+  when you compare analytics events between an old and a new frontend.
 
 #### Usability testing
 
