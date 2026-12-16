@@ -95,6 +95,9 @@ Without all three, you are flying partially blind: metrics show the spike, trace
   * **Data Masking:** Protect sensitive data by masking or anonymizing it.
   * **Data Subsetting:** Create smaller, representative datasets for testing.
   * **Data Versioning:** Track changes to test data and revert to previous versions if needed.
+  * **Seed, do not search:** In a shared environment, do not let tests search for "a product that happens to fit". Create the data the test needs through the API before the run, and give the test the ids.
+  * **One result for each seed:** Record whether each seed is usable. If one seed fails, skip only the tests that read it, and alert on the seed itself.
+  * **Fresh over persistent:** Reusing seeds across runs saves time, but data such as stock and prices drifts. Prefer fresh seeds unless you can verify the old ones before each run.
 
 **Disaster Recovery and Business Continuity:** Prepares for and responds to unexpected events, minimizing downtime and protecting critical data. Ensures system resilience and operational continuity.
 
