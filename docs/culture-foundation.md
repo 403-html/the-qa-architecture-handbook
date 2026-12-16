@@ -127,7 +127,9 @@ processes and products.
   iterate on your processes. Continuously monitor your KPIs, analyze the
   results, and adjust your strategies based on the data. By using a
   metrics-driven approach, you can make data-informed decisions and drive
-  continuous improvement.
+  continuous improvement. Replay a proposed change on past data before you adopt
+  it (for example, replay old CI logs to see if a "stop after N failures" rule
+  would have helped).
 - **Celebrate successes and learn from failures**: Recognize and celebrate
   achievements when you meet your goals. Use failures as learning opportunities
   to identify areas for improvement and prevent similar issues in the future.
@@ -163,6 +165,10 @@ processes and products.
 - **Code Complexity**: Complexity of the codebase.
 - **Performance Metrics**: Response time, throughput, error rates, etc.
 - **User-Centric Metrics**: User satisfaction, Net Promoter Score (NPS), retention rate, etc.
+- **Test Suite Health**: first-attempt success rate of CI jobs, flaky rate,
+  retry pass rate, and time to a green run. Check what each rate divides by:
+  skipped and quarantined tests in the total make rates look better or worse
+  than they are. Count failures hidden by quarantine separately.
 
 ## 1.5 Leadership
 
