@@ -231,6 +231,10 @@ practices for implementing automations:
   warnings. Run them in a pre-commit hook and in CI. Do not raise a limit to
   make a change pass; split the code instead. Keep the written guide short and
   let it explain _why_ each gate exists.
+- **AI agents need gates more than people do**: An agent follows a failing check
+  better than a paragraph of rules. Run lint, type and duplication checks after
+  each agent edit, keep agent instructions short, and point them to the gates
+  instead of repeating the rules.
 - **Version control**: Store automation scripts, configurations, and
   documentation in version control systems, such as Git, to track changes,
   collaborate, and ensure traceability.
