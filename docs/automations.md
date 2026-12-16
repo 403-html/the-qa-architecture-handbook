@@ -125,6 +125,18 @@ automation strategies include:
   It's a valid strategy for MVPs where we need to ensure the critical paths are
   working as expected, but it should not be the long-term strategy.
 
+  The cone is also a valid short-term step in a mature product. When you find a
+  coverage gap in business-critical behaviour and the teams have no capacity to
+  close it at the right layer, E2E tests give you coverage fast: business
+  coverage first, the right layer later. Make the exit part of the plan:
+
+  - **Record why each test is at the E2E level** (for example "no component test
+    for the price box yet").
+  - **Review the gap when the lower layers catch up**, then move the check down
+    and delete the E2E version.
+  - **Watch the cost while the cone exists**: run time, flaky rate and the load
+    on the shared environment grow with each E2E test.
+
 #### E2E as a temporary layer
 
 End-to-end tests are often treated as the final safety net that every product
