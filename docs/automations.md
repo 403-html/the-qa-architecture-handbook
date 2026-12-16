@@ -125,6 +125,33 @@ automation strategies include:
   It's a valid strategy for MVPs where we need to ensure the critical paths are
   working as expected, but it should not be the long-term strategy.
 
+#### E2E as a temporary layer
+
+End-to-end tests are often treated as the final safety net that every product
+must keep. In practice, an E2E suite is expensive: it depends on a shared
+environment, on live data, and on every service in the path. When the lower
+layers are strong enough, most E2E checks only repeat what they already prove,
+more slowly and less reliably.
+
+Treat E2E as a temporary layer: it covers what the lower layers cannot cover
+**yet**. Retire an E2E check when all of these are true for the code it covers:
+
+- **Changed code has full coverage**: a diff coverage gate (for example 100% of
+  changed lines and branches) blocks the merge request.
+- **Tests can fail**: mutation testing shows that the tests catch changes in the
+  code, not only run it.
+- **Behaviour is tested as stories**: component and integration tests follow the
+  user's steps (story-based cases), with real child components and contract
+  fixtures for the services.
+- **Contracts are covered**: integration or contract tests check the seams
+  between your code and the services it calls.
+- **Production is watched**: monitoring and alerts on real traffic cover the
+  journey after a deploy.
+
+Keep E2E where one of these is missing, for example legacy pages without unit
+tests, or journeys across systems with no contract tests. Write down the gap
+that each kept E2E test covers, so that you know when to delete it.
+
 ### Choosing the right tools
 
 Selecting the right tools for automations might seem like a daunting task, given
