@@ -1,116 +1,234 @@
 # Section 2: Core Infrastructure - Monitoring and Early Detection
 
-The core infrastructure of a QA architecture supports a quality-first culture and ensures smooth development processes. It encompasses the tools, systems, and practices that enable continuous deployments, continuous monitoring, and early detection of issues. A solid infrastructure allows proactive problem identification, ensures security, and delivers high-quality products.
+The core infrastructure of a QA architecture supports a quality-first culture.
+It also keeps the development processes smooth. It includes the tools, systems,
+and practices for continuous deployment, continuous monitoring, and early
+detection of problems. A good infrastructure lets you find problems before they
+occur in production. It also keeps the system secure and helps you deliver
+high-quality products.
 
 ## 2.1 From "Reactive" to "Proactive"
 
-Many organizations use reactive monitoring, addressing issues only after they surface. This risks delayed responses, customer dissatisfaction, and security breaches. A quality-first culture requires a proactive approach, identifying issues early to prevent incidents and ensure system stability and security.
+Many organizations use reactive monitoring. They correct problems only after the
+problems occur. Then the response is slow, customers are dissatisfied, and
+security breaches can occur. A quality-first culture needs a proactive approach.
+Find problems early. Then you can prevent incidents and keep the system stable
+and secure.
 
-**Integration and Collaboration:** Integrating monitoring and issue detection into development processes, along with fostering team collaboration, is essential. Aligning tools, practices, and workflows with the development lifecycle ensures early issue detection and resolution. This also facilitates knowledge sharing and best practice adoption for improved system reliability and security.
+**Integration and Collaboration:** Put monitoring and problem detection into the
+development processes. Also make sure that teams work together. Make the tools,
+practices, and workflows agree with the development lifecycle. Then you can find
+and correct problems early. Teams can also share knowledge and best practices
+more easily. This makes the system more reliable and more secure.
 
 ## 2.2 Key Practices and Tools
 
-Here are the key practices and tools to establish a solid core infrastructure for monitoring and early issue detection:
+Use these practices and tools to make a good core infrastructure for monitoring
+and early detection of problems.
 
-**Continuous Deployments:** Enables frequent, reliable production changes, reducing human error and streamlining releases. Real-time monitoring allows for quick rollbacks if necessary.
+**Continuous Deployments:** Continuous deployment lets you change production
+frequently and reliably. It decreases human error and makes releases simpler.
+With real-time monitoring, you can roll back quickly when necessary.
 
-* **Quick Tips and Sample Tooling:**
-  * **Automate your deployment pipeline:** Jenkins, GitLab CI/CD, CircleCI.
-  * **Implement blue-green deployments:** Minimize downtime by switching between identical production environments.
-  * **Monitor deployments in real-time:** Datadog, New Relic, Prometheus.
-  * **Leverage feature flags:** Control feature releases and test with user subsets. **Remember:** This shouldn't be your primary testing strategy.
-  * **Automate rollbacks:** Revert changes quickly in case of failures.
-  * **Changelog and release notes:** Document changes and updates for transparency and communication.
+- **Quick Tips and Sample Tooling:**
+  - **Automate your deployment pipeline:** Jenkins, GitLab CI/CD, CircleCI.
+  - **Use blue-green deployments:** Switch between two identical production
+    environments to decrease downtime.
+  - **Monitor deployments in real time:** Datadog, New Relic, Prometheus.
+  - **Use feature flags:** Control feature releases and test with a small group
+    of users. **Remember:** Do not use feature flags as your primary test
+    strategy.
+  - **Automate rollbacks:** Revert changes quickly when a failure occurs.
+  - **Write a changelog and release notes:** Record changes and updates. Then
+    all persons know what changed.
 
-**Continuous Monitoring:** Tracks system performance, availability, and security in real-time, enabling proactive issue identification, troubleshooting, and anomaly detection.
+**Continuous Monitoring:** Continuous monitoring records the performance,
+availability, and security of the system in real time. With it, you can find
+problems and anomalies early and troubleshoot them.
 
-* **Quick Tips and Sample Tooling:**
-  * **Set up monitoring dashboards:** Grafana, Kibana, Splunk.
-  * **Monitor key performance indicators (KPIs):** Response time, error rate, throughput, resource utilization.
-  * **Implement log aggregation:** ELK Stack, Sumo Logic, Graylog.
-  * **Use tracing and profiling tools:** Jaeger, Zipkin, OpenTelemetry; YourKit, VisualVM, JProfiler.
-  * **Automate incident response:** PagerDuty, OpsGenie, VictorOps.
+- **Quick Tips and Sample Tooling:**
+  - **Set up monitoring dashboards:** Grafana, Kibana, Splunk.
+  - **Monitor key performance indicators (KPIs):** Response time, error rate,
+    throughput, resource use.
+  - **Collect all logs in one location:** ELK Stack, Sumo Logic, Graylog.
+  - **Use tracing and profiling tools:** Jaeger, Zipkin, OpenTelemetry; YourKit,
+    VisualVM, JProfiler.
+  - **Automate incident response:** PagerDuty, OpsGenie, VictorOps.
 
-**Observability:** Monitoring tells you *that* something is wrong; observability tells you *why*. A complete observability strategy rests on three signals that work together:
+**Observability:** Monitoring tells you _that_ a problem occurs. Observability
+tells you _why_ it occurs. A full observability strategy uses three signals
+together:
 
-* **Logs**: structured, timestamped records of discrete events. Essential for root-cause analysis after an incident.
-* **Metrics**: numeric measurements aggregated over time (latency, error rate, throughput). Drive dashboards, SLOs, and alerting thresholds.
-* **Traces**: end-to-end records of a request as it moves through distributed services. Pinpoint which component in a chain introduced latency or failure.
+- **Logs**: Structured records of single events, each with a time stamp. They
+  are necessary to find the root cause after an incident.
+- **Metrics**: Numbers that you measure and collect over time, for example
+  latency, error rate, and throughput. They are the source for dashboards, SLOs,
+  and alert limits.
+- **Traces**: Full records of one request as it moves through distributed
+  services. They show which component in a chain caused latency or a failure.
 
-Without all three, you are flying partially blind: metrics show the spike, traces show where in the call graph it happened, and logs explain what the system was doing at that moment.
+If you do not have all three signals, you cannot see all of the problem. Metrics
+show the spike. Traces show where in the call graph the spike occurred. Logs
+show what the system did at that time.
 
-* **Quick Tips and Sample Tooling:**
-  * **Adopt a unified observability platform:** Datadog, Honeycomb, Grafana Stack (Loki + Tempo + Mimir).
-  * **Use OpenTelemetry for instrumentation:** vendor-neutral, covers logs, metrics, and traces in one SDK.
-  * **Define SLOs and error budgets:** tie your observability data to concrete reliability targets that the whole team can reason about.
-  * **Correlate signals:** ensure your tooling lets you jump from a metric spike → related traces → underlying logs in a single workflow.
+- **Quick Tips and Sample Tooling:**
+  - **Use one observability platform for all signals:** Datadog, Honeycomb,
+    Grafana Stack (Loki + Tempo + Mimir).
+  - **Use OpenTelemetry for instrumentation:** It does not depend on one vendor.
+    One SDK covers logs, metrics, and traces.
+  - **Define SLOs and error budgets:** Connect your observability data to
+    specific reliability targets that all of the team can understand.
+  - **Connect the signals:** Make sure that your tools let you go from a metric
+    spike to the related traces, and then to the logs, in one workflow.
 
-**Error Tracking and Alerting:** Identifies, prioritizes, and resolves issues quickly through real-time tracking and alerts. Provides insights into root causes, error trends, and areas for improvement.
+**Error Tracking and Alerting:** Error tracking and alerts help you find,
+prioritize, and correct problems quickly. They also show root causes, error
+trends, and areas to improve.
 
-* **Quick Tips and Sample Tooling:**
-  * **Integrate error tracking tools:** Sentry, Rollbar, Raygun.
-  * **Set up alerting rules:** Based on severity, frequency, and impact.
-  * **Automate error resolution:** Rollbar Deploy Tracking, Sentry Releases, Raygun Real User Monitoring.
-  * **Analyze error trends:** Identify recurring issues and areas for improvement.
-  * **Integrate error tracking with monitoring:** Correlate errors with performance metrics and logs.
+- **Quick Tips and Sample Tooling:**
+  - **Use error tracking tools:** Sentry, Rollbar, Raygun.
+  - **Set up alert rules:** Use the severity, frequency, and impact of the
+    error.
+  - **Automate error resolution:** Rollbar Deploy Tracking, Sentry Releases,
+    Raygun Real User Monitoring.
+  - **Examine error trends:** Find problems that occur again and areas to
+    improve.
+  - **Connect error tracking with monitoring:** Compare errors with performance
+    metrics and logs.
 
-**Static Code Analysis and Security Scanning:** Identifies vulnerabilities, code smells, and quality issues early in development. Enforces coding standards and improves code quality and security.
+**Static Code Analysis and Security Scanning:** These tools find
+vulnerabilities, code smells, and quality problems early in development. They
+also make sure that people obey the coding standards. This improves the quality
+and the security of the code.
 
-* **Quick Tips and Sample Tooling:**
-  * **Run static code analysis:** SonarQube, CodeClimate, ESLint.
-  * **Perform security scanning:** OWASP ZAP, Burp Suite, Checkmarx.
-  * **Integrate security checks in CI/CD pipelines:** Automate code analysis and scanning.
-  * **Enforce secure coding practices:** Training and guidelines on common vulnerabilities.
-  * **Monitor security alerts and advisories:** Stay updated on patches and vulnerabilities.
-  * **Conduct security reviews and audits:** Penetration testing, threat modeling, security assessments.
+- **Quick Tips and Sample Tooling:**
+  - **Do static code analysis:** SonarQube, CodeClimate, ESLint.
+  - **Do security scans:** OWASP ZAP, Burp Suite, Checkmarx.
+  - **Put security checks in the CI/CD pipelines:** Automate code analysis and
+    scans.
+  - **Use secure coding practices:** Give training and guidelines about common
+    vulnerabilities.
+  - **Monitor security alerts and advisories:** Know about new patches and
+    vulnerabilities.
+  - **Do security reviews and audits:** Penetration tests, threat models,
+    security assessments.
 
-**Environment Parity:** Maintaining consistency across development, testing, and production environments is crucial for minimizing environment-specific issues.
+**Environment Parity:** Keep the development, test, and production environments
+the same. This decreases the number of problems that occur only in one
+environment.
 
-* **Key Considerations:**
-  * **Development Environments:** Should closely mirror production to reduce integration issues.
-  * **On-Demand Environments (Dev-X):** Provide developers, designers, testers and QAs with easily spinnable, isolated environments for feature development and testing.
-  * **Rethinking Staging:** In scenarios with strong environment parity (robust dev-x environments for acceptance testing and comprehensive automated coverage including integration and regression tests), a long-lived staging environment often adds overhead without adding safety. Smaller, more frequent releases tested in production-like dev-x environments, paired with deployment strategies like canary releases or blue/green deployments, can replace traditional staging cycles that take days or weeks. **However**, this trade-off does not apply universally. Regulated industries (finance, healthcare), complex data migration scenarios, or systems with strict partner sign-off requirements may still warrant a dedicated pre-production stage. The goal is intentional environment design: not eliminating staging as a rule, but ensuring every environment in your pipeline earns its place.
-  * **Partner Integration Environments:** Dedicated environments for partners to integrate and test their systems with yours.
-  * **Tooling:** Docker, Kubernetes, Terraform, Vagrant, CloudFormation.
+- **Key Considerations:**
 
-**Chaos Engineering:** Introduce controlled disruptions into your systems to identify weaknesses and improve resilience.
+  - **Development Environments:** Make them almost the same as production. This
+    decreases integration problems.
+  - **On-Demand Environments (Dev-X):** Give developers, designers, testers, and
+    QAs isolated environments that they can start easily. They use these
+    environments to develop and test features.
+  - **Rethinking Staging:** Some teams have strong environment parity. They have
+    good dev-x environments for acceptance tests and full automated coverage,
+    with integration and regression tests. For these teams, a long-lived staging
+    environment often adds work but does not add safety. Small and frequent
+    releases, tested in dev-x environments that are almost the same as
+    production, can replace staging cycles of days or weeks. Use them together
+    with canary releases or blue/green deployments. **But** this is not correct
+    for all teams. Some teams can still need a dedicated pre-production stage.
+    Examples are regulated industries (finance, healthcare), complex data
+    migrations, and systems where partners must give approval. The goal is an
+    intentional design of the environments. Do not remove staging as a rule.
+    Make sure that each environment in your pipeline has a clear value.
 
-* **Key Considerations:**
-  * **Planned Experiments:** Design experiments to target specific failure scenarios.
-  * **Monitoring and Analysis:** Observe system behavior during experiments to identify vulnerabilities.
-  * **Blast Radius Control:** Limit the impact of experiments to prevent widespread outages.
-  * **Tooling:** Chaos Monkey, Gremlin, LitmusChaos.
+    A shared staging environment also makes E2E tests less reliable. Parallel
+    runs from many pipelines add load that real users never make. Also, each
+    deployment of each team changes the system under the tests. If you keep E2E
+    tests on a shared staging environment, do these steps:
 
-**Ephemeral Test Environments:** Leverage containerization and automation to create and destroy test environments on demand. This ensures consistency and reduces environment maintenance overhead.
+    - Run only one E2E pipeline at a time.
+    - When a maintenance page shows, stop the test quickly with a clear message.
+      Do not retry.
+    - Use the first-attempt success rate as the health signal.
 
-* **Key Considerations:**
-  * **Containerization:** Docker, Kubernetes.
-  * **Infrastructure as Code:** Terraform, Ansible, CloudFormation.
-  * **Automated Provisioning:** Scripts and tools to automate environment creation and teardown.
+    A better solution is to run E2E tests on an ephemeral environment that the
+    pipeline owns.
 
-**Test Data Management:** Efficiently manage test data in ephemeral environments.
+  - **Partner Integration Environments:** Dedicated environments where partners
+    connect and test their systems with your systems.
+  - **Tooling:** Docker, Kubernetes, Terraform, Vagrant, CloudFormation.
 
-* **Key Considerations:**
-  * **Data Generation:** Tools and techniques for generating realistic test data.
-  * **Data Masking:** Protect sensitive data by masking or anonymizing it.
-  * **Data Subsetting:** Create smaller, representative datasets for testing.
-  * **Data Versioning:** Track changes to test data and revert to previous versions if needed.
+**Chaos Engineering:** Cause controlled failures in your systems. Then you can
+find weak areas and make the systems more resilient.
 
-**Disaster Recovery and Business Continuity:** Prepares for and responds to unexpected events, minimizing downtime and protecting critical data. Ensures system resilience and operational continuity.
+- **Key Considerations:**
+  - **Planned Experiments:** Design experiments for specific failure types.
+  - **Monitoring and Analysis:** Monitor the system during the experiments to
+    find vulnerabilities.
+  - **Blast Radius Control:** Limit the effect of each experiment. This prevents
+    large outages.
+  - **Tooling:** Chaos Monkey, Gremlin, LitmusChaos.
 
-* **Quick Tips and Sample Tooling:**
-  * **Define recovery objectives and priorities:** Identify critical systems and dependencies.
-  * **Develop recovery plans and playbooks:** Outline steps, procedures, and responsibilities.
-  * **Conduct disaster recovery drills:** Simulate incidents and test recovery plans with the SRE team.
-  * **Automate recovery procedures:** AWS CloudFormation, Terraform, Ansible.
-  * **Monitor recovery metrics and performance:** RTO, RPO, MTTR.
+**Ephemeral Test Environments:** Use containers and automation to make and
+remove test environments when necessary. This keeps the environments consistent
+and decreases the work to maintain them.
 
-**On-Call Practices and Incident Response:** Tooling like PagerDuty routes alerts, but the process around it determines whether incidents are resolved quickly or cause prolonged outages. A well-defined on-call culture is as important as the monitoring infrastructure itself.
+- **Key Considerations:**
+  - **Containerization:** Docker, Kubernetes.
+  - **Infrastructure as Code:** Terraform, Ansible, CloudFormation.
+  - **Automated Provisioning:** Scripts and tools that make and remove
+    environments automatically.
 
-* **Key Considerations:**
-  * **Runbooks:** For every critical alert, maintain a runbook: a short, step-by-step document that describes what the alert means, how to investigate it, and the standard remediation steps. Runbooks reduce cognitive load at 3 a.m. and accelerate handoffs between engineers.
-  * **On-call rotations:** Distribute on-call duty fairly across the team to avoid burnout. Rotations should be predictable, documented, and supported by clear handoff notes at each transition.
-  * **Escalation paths:** Define who gets paged first, who to escalate to if unresolved, and when to involve leadership or external vendors. Ambiguity in escalation leads to delayed decisions during critical incidents.
-  * **Incident severity levels:** Agree on a shared severity classification (e.g., P1–P4) so teams know what response time and communication cadence each level requires.
-  * **Post-incident reviews:** After every significant incident, conduct a blameless review to capture the timeline, contributing factors, and action items. This closes the loop back to the culture of continuous improvement described in Pillar 1.
-  * **Tooling:** Grafana Alerting, PagerDuty, OpsGenie, Incident.io, FireHydrant.
+**Test Data Management:** Control the test data in ephemeral environments
+efficiently.
+
+- **Key Considerations:**
+  - **Data Generation:** Use tools and techniques that make realistic test data.
+  - **Data Masking:** Hide or anonymize sensitive data to protect it.
+  - **Data Subsetting:** Make smaller datasets that represent the full data.
+  - **Data Versioning:** Record changes to the test data. Then you can go back
+    to a previous version when necessary.
+  - **Seed, do not search:** In a shared environment, do not let tests search
+    for "a product that is correct by chance". Before the run, use the API to
+    make the data that the test needs. Then give the IDs to the test.
+  - **One result for each seed:** Record if each seed is usable. If one seed
+    fails, skip only the tests that use it. Send an alert about that seed.
+  - **Fresh over persistent:** When you use the same seeds in many runs, you
+    save time. But data such as stock and prices changes. Use fresh seeds,
+    unless you can make sure that the old seeds are correct before each run.
+
+**Disaster Recovery and Business Continuity:** Prepare for unexpected events and
+respond to them. This decreases downtime and protects important data. It also
+keeps the system resilient and lets the business continue.
+
+- **Quick Tips and Sample Tooling:**
+  - **Define recovery objectives and priorities:** Find the important systems
+    and their dependencies.
+  - **Write recovery plans and playbooks:** Write the steps, procedures, and
+    responsibilities.
+  - **Do disaster recovery drills:** With the SRE team, simulate incidents and
+    test the recovery plans.
+  - **Automate recovery procedures:** AWS CloudFormation, Terraform, Ansible.
+  - **Monitor recovery metrics and performance:** RTO, RPO, MTTR.
+
+**On-Call Practices and Incident Response:** Tools like PagerDuty send alerts to
+the correct person. But the process around the tools decides if you correct an
+incident quickly or if the outage continues for a long time. A clear on-call
+culture is as important as the monitoring infrastructure.
+
+- **Key Considerations:**
+  - **Runbooks:** Write a runbook for each important alert. A runbook is a short
+    document with steps. It tells you what the alert means, how to examine it,
+    and how to correct the problem. Runbooks make the work easier at 3 a.m. They
+    also make handoffs between engineers faster.
+  - **On-call rotations:** Share the on-call duty equally in the team. This
+    prevents burnout. Make the rotations predictable and write them down. Give
+    clear handoff notes at each change of person.
+  - **Escalation paths:** Define who gets the first page. Define who gets the
+    problem next if the first person cannot correct it. Also define when to call
+    leadership or external vendors. If the escalation is not clear, decisions
+    are slow during important incidents.
+  - **Incident severity levels:** Agree on one severity scale for all teams, for
+    example P1 to P4. Then teams know the response time and the communication
+    frequency for each level.
+  - **Post-incident reviews:** After each important incident, do a review
+    without blame. Record the timeline, the causes, and the actions. This
+    connects back to the culture of continuous improvement in Pillar 1.
+  - **Tooling:** Grafana Alerting, PagerDuty, OpsGenie, Incident.io,
+    FireHydrant.

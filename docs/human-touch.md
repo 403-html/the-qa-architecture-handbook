@@ -1,131 +1,132 @@
 # Section 4: Human-Driven Testing
 
-In the era of automation, AI, and machine learning, the human touch remains
-still needed in software testing. Various types of testing require human
-insight, creativity, and feedback to identify problems and enhance the overall
-user experience. This section will guide you through the importance of
-human-driven testing, its benefits, and how to incorporate it into your QA
-architecture.
+We have automation, AI, and machine learning. But software tests still need
+people. Many types of tests need human insight, creativity, and feedback to find
+problems and to make the user experience better. This section tells you why
+human-driven testing is important, what its advantages are, and how to put it
+into your QA architecture.
 
 ## 4.1 From "Checkboxes" to "Exploration"
 
-In traditional testing, the focus is often on following predefined test cases
-and checking off boxes. While this approach is essential for ensuring that the
-software meets the specified requirements, it may not be sufficient to uncover
-all potential issues. Human-driven testing, on the other hand, emphasizes
-exploration, creativity, and critical thinking to identify problems that may not
-be captured by automated tests or scripted scenarios.
+In traditional tests, people often follow test cases that someone wrote before.
+Then they mark each box on a checklist. This approach is necessary to make sure
+that the software agrees with the specified requirements. But it is possibly not
+sufficient to find all problems. Human-driven testing puts the focus on
+exploration, creativity, and critical thought. With it, you can find problems
+that automated tests and scripted scenarios do not find.
 
 ### Strengths of human-driven testing
 
-- **Critical thinking & intuition**: We as humans can apply critical thinking,
-  intuition, and domain knowledge to identify potential issues that automated
-  tests may overlook.
-- **Creativity & exploration**: As part of human-driven testing, testers can
-  explore the software in ways that automated tests cannot, uncovering
-  unexpected issues and edge cases.
-- **Empathy & user perspective**: Bring your customer's perspective to the
-  testing process, identifying usability issues, and ensuring that the software
-  meets the end-users' needs and expectations.
+- **Critical thought and intuition**: People can use critical thought,
+  intuition, and domain knowledge. Thus they can find problems that automated
+  tests do not find.
+- **Creativity and exploration**: In human-driven testing, testers can use the
+  software in ways that automated tests cannot. Thus they find unexpected
+  problems and edge cases.
+- **Empathy and the user perspective**: Think like your customers when you test.
+  Find usability problems. Make sure that the software gives users what they
+  need and expect.
 
 ### Practical steps
 
 #### Exploratory testing
 
-While automated tests are excellent at verifying known scenarios, exploratory
-testing is a powerful technique for uncovering unknown issues. Testers explore
-the software freely, following their intuition and creativity to identify
-potential problems. Here are some tips for effective exploratory testing:
+Automated tests are very good for known scenarios. Exploratory testing is a
+strong technique to find unknown problems. Testers use the software freely. They
+follow their intuition and creativity to find possible problems. These are tips
+for good exploratory testing:
 
-- **Start early**: Begin exploratory testing as soon as new features are
-  available, even before formal test cases are written.
-- **Focus on risk**: Prioritize your testing efforts based on risk, focusing on
-  critical areas and potential failure points.
-- **Document your findings**: Keep detailed notes of your exploratory testing
-  sessions, including steps taken, observations made, and issues identified.
-- **Collaborate with the team**: Share your findings with developers, product
-  managers, and other stakeholders to ensure that issues are addressed promptly.
-- **Iterate and refine**: Continuously refine your exploratory testing approach
-  based on feedback, lessons learned, and evolving requirements.
-- **Automate where possible**: While human-driven testing is essential, look for
-  opportunities to automate repetitive tasks and scenarios to increase
+- **Start early**: Start exploratory testing when new features are available. Do
+  not wait for the formal test cases.
+- **Put the focus on risk**: Give priority to the important areas and to the
+  possible points of failure.
+- **Record what you find**: Write detailed notes for each exploratory session.
+  Record the steps, the observations, and the problems.
+- **Work with the team**: Share what you find with developers, product managers,
+  and other stakeholders. Then they can correct the problems quickly.
+- **Iterate and improve**: Change your exploratory approach regularly. Use
+  feedback, lessons, and new requirements.
+- **Automate where possible**: Human-driven testing is necessary. But also find
+  repetitive tasks and scenarios that you can automate. This increases
   efficiency and coverage.
+- **Use your automation tools again**: Seed scripts, test users, and network
+  capture scripts make exploratory sessions faster and repeatable. For example,
+  use them when you compare analytics events between an old frontend and a new
+  frontend.
 
 #### Usability testing
 
-Usability testing focuses on evaluating the software from the end-user's
-perspective, identifying usability issues, and ensuring a seamless user
-experience. Here are some tips for effective usability testing:
+Usability testing examines the software from the perspective of the end user. It
+finds usability problems and makes sure that the user experience is smooth.
+These are tips for good usability testing:
 
-- **Define clear objectives**: Establish specific goals and objectives for your
-  usability testing sessions, focusing on key user interactions and workflows.
-- **Recruit representative users**: Select participants who represent your
-  target audience, ensuring that you receive relevant feedback and insights.
-- **Create realistic scenarios**: Develop realistic scenarios and tasks that
-  mimic real-world user interactions, allowing participants to provide
-  meaningful feedback.
-- **Observe and listen**: Pay attention to how users interact with the software,
-  noting areas of confusion, frustration, or delight. Listen to their feedback
-  and observe their behavior to identify usability issues.
-- **Iterate and improve**: Use the insights gained from usability testing to
-  refine the software, improve the user experience, and enhance overall
-  satisfaction.
-- **Incorporate feedback**: Share usability testing results with the development
-  team, product managers, and designers, collaborating on solutions and
-  enhancements based on user feedback.
-- **Make usability testing a continuous practice**: Integrate usability testing
-  into your development process, conducting regular sessions to gather feedback,
-  validate assumptions, and drive improvements.
-- **Leverage tools and techniques**: Use tools (with consent) to record user
-  interactions, capture feedback, and analyze usability metrics to gain deeper
-  insights into user behavior and preferences.
+- **Define clear objectives**: Set specific goals for each usability session.
+  Put the focus on the important user interactions and workflows.
+- **Select users who represent your audience**: Then the feedback and insights
+  that you get are relevant.
+- **Make realistic scenarios**: Write scenarios and tasks that are like real
+  user interactions. Then the participants can give useful feedback.
+- **Watch and listen**: Watch how users use the software. Record where they are
+  confused, frustrated, or pleased. Listen to their feedback and watch their
+  behavior to find usability problems.
+- **Iterate and improve**: Use what you learn from usability testing to make the
+  software and the user experience better. This increases user satisfaction.
+- **Use the feedback**: Share the usability results with the development team,
+  product managers, and designers. Find solutions together, and use the user
+  feedback to make improvements.
+- **Do usability testing all the time**: Make usability testing part of your
+  development process. Do sessions regularly to collect feedback, to examine
+  your assumptions, and to find improvements.
+- **Use tools and techniques**: Use tools to record user interactions, collect
+  feedback, and examine usability metrics. Always get consent from the users
+  first. These tools give you more insight into what users do and what they
+  like.
 
 #### Accessibility testing
 
-Accessibility testing focuses on ensuring that the software is usable by
-individuals with disabilities, complying with accessibility standards and
-guidelines. Here are some tips for effective accessibility testing:
+Accessibility testing makes sure that persons with disabilities can use the
+software. It also makes sure that the software obeys accessibility standards and
+guidelines. These are tips for good accessibility testing:
 
-- **Understand accessibility requirements**: Familiarize yourself with
-  accessibility standards, such as WCAG, and the needs of users with
-  disabilities to guide your testing efforts.
-- **Leverage assistive technologies**: Use screen readers, magnifiers, voice
-  recognition software, and other assistive technologies to simulate the
-  experience of users with disabilities.
-- **Test with real users**: Involve individuals with disabilities in your
-  testing process, seeking their feedback and insights to identify accessibility
-  barriers and usability issues.
-- **Conduct manual and automated tests**: Combine manual testing techniques with
-  automated accessibility testing tools to ensure comprehensive coverage and
-  compliance with accessibility standards.
-- **Document issues and provide recommendations**: Record accessibility issues,
-  provide detailed descriptions, and suggest remediation strategies to address
-  usability barriers and improve accessibility.
-- **Advocate for accessibility**: Promote accessibility awareness within your
-  organization, educate team members on best practices, and advocate for
-  inclusive design principles to create software that is accessible to all
-  users.
-- **Integrate accessibility into your development process**: Incorporate
-  accessibility testing into your QA process, conduct regular audits, and ensure
-  that accessibility is considered at every stage of the software development
+- **Know the accessibility requirements**: Learn the accessibility standards,
+  for example WCAG. Also learn what users with disabilities need. Use this
+  knowledge to guide your tests.
+- **Use assistive technologies**: Use screen readers, magnifiers, voice
+  recognition software, and other assistive technologies. Then you can simulate
+  the experience of users with disabilities.
+- **Test with real users**: Include persons with disabilities in your test
+  process. Ask for their feedback and insights to find accessibility obstacles
+  and usability problems.
+- **Do manual tests and automated tests**: Use manual test techniques together
+  with automated accessibility tools. Then you get full coverage and make sure
+  that the software obeys the accessibility standards.
+- **Record problems and give recommendations**: Record each accessibility
+  problem with a detailed description. Suggest how to correct the problem and
+  how to make the software more accessible.
+- **Speak for accessibility**: Tell people in your organization about
+  accessibility. Teach team members the best practices. Ask for inclusive
+  design, so that all users can use the software.
+- **Make accessibility part of your development process**: Put accessibility
+  testing into your QA process. Do audits regularly. Make sure that the team
+  thinks about accessibility at each stage of the software development
   lifecycle.
 
 ### Collaboration with automations
 
-Human-driven testing and automated testing are not mutually exclusive; they
-complement each other to provide comprehensive test coverage and ensure software
-quality. By combining the strengths of human testers and automated tools, you
-can achieve a balance between creativity, exploration, and efficiency in your
-testing efforts. You can leverage automation to handle repetitive tasks,
-regression testing, and performance testing, while humans focus on exploratory
-testing, usability testing, and accessibility testing. Key points to consider:
+Human-driven testing and automated testing do not exclude each other. They
+complete each other. Together, they give full test coverage and keep the
+software quality high. When you use the strengths of human testers and of
+automated tools together, you get a balance between creativity, exploration, and
+efficiency. Use automation for repetitive tasks, regression testing, and
+performance testing. Let people put their focus on exploratory testing,
+usability testing, and accessibility testing. Think about these points:
 
-- **Automations as foundation**: Use automated tests as a foundation for your
-  testing strategy, covering critical paths, regression scenarios, and
+- **Automations as the base**: Use automated tests as the base of your test
+  strategy. Let them cover the important paths, regression scenarios, and
   performance benchmarks.
-- **Human insights**: Incorporate human-driven testing to bring creativity,
-  intuition, and empathy to the testing process, identifying issues that
-  automated tests may miss.
-- **Continuous improvement**: Iterate on your testing approach, refining your
-  automated tests and human-driven tests based on feedback, lessons learned, and
-  evolving requirements.
+- **Human insights**: Use human-driven testing to add creativity, intuition, and
+  empathy to the test process. People find problems that automated tests do not
+  find.
+- **Continuous improvement**: Change your test approach regularly. Make your
+  automated tests and your human-driven tests better with feedback, lessons, and
+  new requirements.

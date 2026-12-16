@@ -1,161 +1,194 @@
-# Section 3: Automations - building confidence at scale
+# Section 3: Automations - confidence at scale
 
-In the context of QA architecture, automations are a critical component that
-enables teams to scale their confidence in the quality of their products. By
-deploying a comprehensive range of automated processes and tests, organizations
-can ensure that their software meets the highest standards of quality,
-functionality, and performance. This section will guide you through the key
-aspects of automations and provide practical advice on how to implement them
-effectively.
+In a QA architecture, automations are an important component. They let teams
+increase their confidence in the quality of their products as the products grow.
+When you use many types of automated processes and tests, you can make sure that
+your software has high quality, correct function, and good performance. This
+section tells you about the important parts of automations. It also gives
+practical advice to use them well.
 
 ## 3.1 Why automations matter
 
-In constantly evolving and rapidly changing development environments, manual
-work is not enough to keep up with the pace of change. Automation plays a key
-role in speeding up the development process, reducing human error and ensuring
-consistent and reliable results. By automating repetitive tasks such as testing,
-deployment and monitoring, teams can focus on more strategic and creative work
-while improving the overall quality of their products. Key benefits of
-automation include
+Development environments change constantly and quickly. Manual work cannot keep
+the same speed as these changes. Automation makes the development process
+faster. It also decreases human error and gives results that are consistent and
+reliable. Automate repetitive tasks, for example tests, deployments, and
+monitoring. Then teams can do more strategic and creative work, and the quality
+of the products increases. These are the important advantages of automation:
 
-- **Faster feedback**: Automated tests can be executed quickly and frequently,
-  providing immediate feedback on code quality.
-- **Increased test coverage**: Automated tests can cover a wide range of
-  scenarios and edge cases that are difficult to test manually.
-- **Consistent results**: Automated processes ensure that tests are executed in
-  a consistent and repeatable manner, reducing the risk of human error.
-- **Less human error**: Automation eliminates the need for manual intervention,
-  reducing the risk of human error and ensuring the accuracy of test results.
-- **Increased efficiency**: Automation saves time and effort by performing tasks
-  faster and more reliably than manual processes.
-- **Frees teams to work strategically**: By automating repetitive tasks, teams
-  can focus on more strategic activities such as exploratory testing, test
-  planning and analyzing test results.
-- **Scalability**: Automation enables teams to scale testing activities across
-  multiple environments, platforms and configurations, ensuring consistent
-  quality across the board.
-- **Long-term savings**: While an initial investment in an automation setup is
-  necessary, long-term benefits include reduced testing time, faster
-  time-to-market and improved product quality.
+- **Faster feedback**: You can run automated tests quickly and frequently. They
+  tell you about the quality of the code immediately.
+- **More test coverage**: Automated tests can cover many scenarios and edge
+  cases. Some of these are difficult to test manually.
+- **Consistent results**: Automated processes run each test in the same way each
+  time. This decreases the risk of human error.
+- **Less human error**: Automation removes manual steps. This decreases the risk
+  of human error and makes the test results accurate.
+- **More efficiency**: Automation does tasks faster and more reliably than
+  manual processes. This saves time and effort.
+- **Time for strategic work**: When you automate repetitive tasks, teams have
+  more time for strategic work. Examples are exploratory testing, test plans,
+  and the analysis of test results.
+- **Scalability**: Automation lets teams test on many environments, platforms,
+  and configurations. The quality stays the same on all of them.
+- **Long-term savings**: At the start, an automation setup needs an investment.
+  Over time, you get less test time, faster delivery to the market, and better
+  product quality.
 
 ## 3.2 Types of automations
 
-Automations can be broadly categorized into two main types: process automations
-and test automations. Both types play a crucial role in ensuring the efficiency,
-reliability, and quality of the software development process.
+There are two main types of automations: process automations and test
+automations. Both types are important. They make the software development
+process efficient and reliable, and they keep the quality high.
 
 ### Process automations
 
-Process automations focus on streamlining and optimizing the development process
-by automating repetitive tasks and workflows. These automations help teams save
-time, reduce errors, and improve efficiency by eliminating manual intervention
-in routine tasks. Key examples of process automations include:
+Process automations make the development process simpler and better. They
+automate repetitive tasks and workflows. These automations remove manual steps
+from routine tasks. Thus teams save time, make fewer errors, and work more
+efficiently. Examples of process automations are:
 
-- **Continuous integration (CI)**: Automating the process of integrating code
-  changes into a shared repository, running automated tests, and providing
-  immediate feedback to developers.
-- **Continuous deployment (CD)**: Automating the deployment of code changes to
-  production or staging environments, ensuring that new features are released
-  quickly and reliably.
-- **Release management**: Automating the process of managing and coordinating
-  software releases, including versioning, tagging, and deployment.
-- **Infrastructure as code (IaC)**: Automating the provisioning and management
-  of infrastructure resources using code, enabling teams to deploy and scale
-  applications more efficiently.
-- **Monitoring and alerting**: Automating the monitoring of applications and
-  infrastructure, detecting issues, and alerting teams to potential problems
-  before they impact users.
-- **Security scanning**: Automating security scans and vulnerability assessments
-  to identify and remediate security issues in the codebase.
-- **Documentation generation**: Automating the generation of documentation, such
-  as API documentation, user guides, and release notes, to ensure that
-  information is up-to-date and consistent.
-- **Environment setup and teardown**: Automating the setup and teardown of
-  testing environments, enabling teams to quickly provision and deprovision
-  resources as needed.
-- **Task automation**: Automating routine tasks, such as code reviews, issue
-  triaging, and test case generation, to improve productivity and reduce manual
-  effort.
+- **Continuous integration (CI)**: Automatically merge code changes into a
+  shared repository, run automated tests, and give feedback to developers
+  immediately.
+- **Continuous deployment (CD)**: Automatically deploy code changes to
+  production or staging environments. Then you can release new features quickly
+  and reliably.
+- **Release management**: Automatically manage and coordinate software releases.
+  This includes versions, tags, and deployments.
+- **Infrastructure as code (IaC)**: Use code to make and manage infrastructure
+  resources automatically. Then teams can deploy and scale applications more
+  efficiently.
+- **Monitoring and alerting**: Automatically monitor applications and
+  infrastructure. Find problems and tell the teams before the problems have an
+  effect on users.
+- **Security scanning**: Automatically scan the codebase for security
+  vulnerabilities. Then you can find and correct security problems.
+- **Documentation generation**: Automatically make documentation, for example
+  API documentation, user guides, and release notes. This keeps the data current
+  and consistent.
+- **Environment setup and teardown**: Automatically make and remove test
+  environments. Then teams can get and release resources quickly when necessary.
+- **Task automation**: Automate routine tasks, for example code reviews, issue
+  triage, and test case generation. This makes teams more productive and
+  decreases manual work.
 
 ### Test automations
 
-Test automations focus on automating the testing process to ensure that software
-meets the desired quality standards. Automated tests can cover a wide range of
-scenarios, from unit tests that validate individual components to end-to-end
-tests that verify the functionality of the entire system. Key examples of test
-automations include:
+Test automations automate the test process. They make sure that the software has
+the necessary quality. Automated tests can cover many scenarios. Unit tests
+examine single components. End-to-end tests examine the function of all of the
+system. Examples of test automations are:
 
-- **Unit tests**: Automated tests that validate the behavior of individual
-  components or modules in isolation.
-- **Integration tests**: Automated tests that verify the interactions between
+- **Unit tests**: Automated tests that examine the behavior of single components
+  or modules in isolation.
+- **Integration tests**: Automated tests that examine the interactions between
   different components or services in the system.
-- **API tests**: Automated tests that validate the functionality and performance
-  of APIs, including RESTful APIs, GraphQL endpoints, and web services.
-- **Performance tests**: Automated tests that assess the performance and
-  scalability of the application under various load conditions.
-- **Security tests**: Automated tests that identify security vulnerabilities,
-  such as SQL injection, cross-site scripting, and authentication issues.
-- **Accessibility tests**: Automated tests that evaluate the accessibility of
-  the application for users with disabilities, ensuring compliance with
-  accessibility standards.
-- **End-to-end tests**: Automated tests that simulate user interactions with the
-  application, covering multiple components and workflows to validate the
-  end-to-end functionality.
+- **API tests**: Automated tests that examine the function and performance of
+  APIs. Examples are RESTful APIs, GraphQL endpoints, and web services.
+- **Performance tests**: Automated tests that measure the performance and
+  scalability of the application under different loads.
+- **Security tests**: Automated tests that find security vulnerabilities, for
+  example SQL injection, cross-site scripting, and authentication problems.
+- **Accessibility tests**: Automated tests that examine if users with
+  disabilities can use the application. They also make sure that the application
+  obeys accessibility standards.
+- **End-to-end tests**: Automated tests that simulate the actions of a user in
+  the application. They cover many components and workflows, and they examine
+  the full function from start to end.
 
-#### Choosing the right test automation strategy
+#### Select the correct test automation strategy
 
-When implementing test automations, it is essential to choose the right strategy
-that aligns with your goals, resources, and constraints. Some common test
-automation strategies include:
+For test automations, select a strategy that agrees with your goals, resources,
+and limits. Common test automation strategies are:
 
-- **Test pyramid**: A testing strategy that emphasizes a broad base of unit
-  tests, followed by a smaller number of integration tests, and an even smaller
-  number of end-to-end tests. This approach focuses on testing at different
-  levels of the application to achieve a balance between coverage and speed.
-- **Trophy model**: A testing strategy that prioritizes high-value test cases
-  that provide the most business value or cover critical functionality. This
-  approach focuses on identifying and automating key scenarios that are
-  essential for the success of the application. Usually, it's focusing mostly on
-  integration and unit tests, keeping end-to-end tests to cover the most
-  critical paths only.
-- **Ice cream cone model**: A testing strategy that emphasizes a large number of
-  end-to-end tests, followed by a smaller number of integration tests, and an
-  even smaller number of unit tests. This approach focuses on validating the
-  end-to-end functionality of the application, with fewer tests at lower levels.
-  It's a valid strategy for MVPs where we need to ensure the critical paths are
-  working as expected, but it should not be the long-term strategy.
+- **Test pyramid**: This strategy has many unit tests at the base. Above them
+  are fewer integration tests. At the top are even fewer end-to-end tests. You
+  test the application at different levels, and you get a good balance between
+  coverage and speed.
+- **Trophy model**: This strategy gives priority to the test cases with the most
+  value. These cases have the most business value or cover the most important
+  functions. You find and automate the scenarios that are necessary for the
+  success of the application. Usually, most tests are integration tests and unit
+  tests. End-to-end tests cover only the most important paths.
+- **Ice cream cone model**: This strategy has many end-to-end tests. Below them
+  are fewer integration tests. At the bottom are even fewer unit tests. The
+  focus is on the full function of the application, with fewer tests at the
+  lower levels. This strategy is correct for an MVP, where the important paths
+  must operate correctly. But do not use it as a long-term strategy.
 
-### Choosing the right tools
+  The cone is also correct as a short-term step in a mature product. Sometimes
+  you find a gap in the coverage of important business behavior. And the teams
+  do not have time to close the gap at the correct layer. Then E2E tests give
+  you coverage quickly. First get business coverage, then move the tests to the
+  correct layer. Make the exit part of the plan:
 
-Selecting the right tools for automations might seem like a daunting task, given
-the wide range of options available in the market. When choosing tools for
-process and test automations, consider the following factors:
+  - **Record why each test is at the E2E level.** For example: "There is no
+    component test for the price box at this time."
+  - **Examine the gap again when the lower layers have more tests.** Then move
+    the check down and delete the E2E version.
+  - **Monitor the cost while you have the cone.** Each new E2E test increases
+    the run time, the flaky rate, and the load on the shared environment.
 
-- **Compatibility**: Ensure that the tools are compatible with your existing
-  technology stack, development environment, and infrastructure. The more people
-  can use them, the better.
-- **Ease of use**: Choose tools that are user-friendly and easy to set up,
-  configure, and maintain. The easier it is to use, the more likely it is to be
-  adopted by the team.
-- **Scalability**: Select tools that can scale with your team and projects,
-  supporting a growing number of users, environments, and configurations.
-- **Integration**: Look for tools that integrate seamlessly with your existing
-  systems, such as version control, issue tracking, and project management
-  tools.
-- **Community support**: Opt for tools that have an active community of users,
-  contributors, and developers who can provide support, share best practices,
-  and contribute to the tool's development.
-- **Cost**: Consider the cost of the tools, including licensing fees,
-  maintenance costs, and training expenses. Choose tools that provide value for
-  money and align with your budget constraints.
-- **Features**: Evaluate the features and capabilities of the tools, such as
-  reporting, analytics, collaboration, and extensibility. Choose tools that meet
-  your specific requirements and enable you to achieve your automation goals.
+#### E2E as a temporary layer
+
+Many teams think that end-to-end tests are the last safety net, and that each
+product must keep them. But an E2E suite is expensive. It depends on a shared
+environment, on live data, and on each service in the path. When the lower
+layers are strong, most E2E checks only do again what the lower layers do. The
+E2E checks are also slower and less reliable.
+
+Use E2E as a temporary layer. It covers only what the lower layers cannot cover
+**yet**. Remove an E2E check when all of these conditions are true for the code
+that it covers:
+
+- **Changed code has full coverage**: A diff coverage gate stops the merge
+  request if the coverage is not sufficient. For example, the gate can require
+  100% of the changed lines and branches.
+- **Tests can fail**: Mutation tests show that the tests find changes in the
+  code. The tests must do more than only run the code.
+- **Tests follow user stories**: Component tests and integration tests follow
+  the steps of the user (story-based cases). They use real child components and
+  contract fixtures for the services.
+- **Contracts have coverage**: Integration tests or contract tests examine the
+  connections between your code and the services that it calls.
+- **Production has monitoring**: Monitoring and alerts on real traffic cover the
+  journey after each deployment.
+
+Keep E2E tests where one of these conditions is not true. Examples are legacy
+pages without unit tests, or journeys across systems without contract tests. For
+each E2E test that you keep, write down the gap that it covers. Then you know
+when to delete it.
+
+### Select the correct tools
+
+There are many tools for automations, thus it can be difficult to select one.
+When you select tools for process automations and test automations, think about
+these factors:
+
+- **Compatibility**: Make sure that the tools operate with your technology
+  stack, development environment, and infrastructure. It is better when more
+  people can use the tools.
+- **Ease of use**: Select tools that are easy to use, set up, configure, and
+  maintain. When a tool is easy to use, the team will probably use it.
+- **Scalability**: Select tools that can grow with your team and projects. They
+  must support more users, environments, and configurations over time.
+- **Integration**: Select tools that connect easily to your current systems, for
+  example version control, issue tracking, and project management tools.
+- **Community support**: Select tools that have an active community of users,
+  contributors, and developers. This community can help you, share best
+  practices, and develop the tool.
+- **Cost**: Think about the full cost of the tools. This includes license fees,
+  maintenance, and training. Select tools that give good value for their cost
+  and that agree with your budget.
+- **Features**: Examine the features of the tools, for example reports,
+  analytics, collaboration, and extensibility. Select tools that agree with your
+  requirements and help you reach your automation goals.
 
 #### Popular tools for automations
 
-Here are some popular tools for process and test automations that are widely
-used in the industry:
+The industry uses these popular tools for process automations and test
+automations:
 
 - **Continuous integration**: Jenkins, GitLab CI/CD, GitHub Actions
 - **Continuous deployment**: Kubernetes, Docker, Ansible
@@ -169,81 +202,125 @@ used in the industry:
   scripts
 - **Performance testing**: JMeter, Gatling, Locust, K6
 - **API testing**: Jest, Postman, RestAssured
-- **End-to-end testing**: Playwright or Selenium (and why Cypress is not on this
-  list
+- **End-to-end testing**: Playwright or Selenium (read why Cypress is not on
+  this list
   [here](https://dev.to/inanoniloquent/reality-check-cypress-actions-speak-louder-than-words-3c6b))
 
-## 3.3 Best practices for implementing automations
+## 3.3 Best practices for automations
 
-Implementing automations effectively requires careful planning, collaboration,
-and continuous improvement. By following best practices, teams can ensure that
-their automations are robust, reliable, and scalable. Here are some key best
-practices for implementing automations:
+Good automations need careful plans, collaboration, and continuous improvement.
+When teams obey best practices, their automations are strong, reliable, and
+scalable. These are the important best practices for automations:
 
-- **Start small**: Begin by automating small, repetitive tasks that provide
-  immediate value and demonstrate the benefits of automations to the team.
-- **Collaborate**: Involve all stakeholders, including developers, testers, QAs,
-  product managers, and operations teams, in the automation process to ensure
-  alignment and buy-in.
-- **Standardize**: Establish coding standards, naming conventions, and best
-  practices for automations to ensure consistency and maintainability.
-- **Version control**: Store automation scripts, configurations, and
-  documentation in version control systems, such as Git, to track changes,
-  collaborate, and ensure traceability.
-- **Continuous integration**: Integrate automations into the CI/CD pipeline to
-  automate testing, deployment, and monitoring processes, ensuring that changes
-  are validated and released quickly.
-- **Feedback loop**: Collect feedback from users, stakeholders, and team members
-  to identify areas for improvement, iterate on automations, and drive
-  continuous enhancement.
-- **Documentation**: Document automation scripts, configurations, and processes
-  to ensure that knowledge is shared, and new team members can onboard quickly.
-- **Training**: Provide training and support to team members on using and
-  maintaining automations, ensuring that everyone has the necessary skills and
-  knowledge.
-- **Monitoring and alerting**: Implement monitoring and alerting mechanisms to
-  track the performance of automations, detect failures, and respond proactively
-  to issues.
-- **Security**: Ensure that automations are secure by following best practices
-  for authentication, authorization, encryption, and data protection.
+- **Start small**: First, automate small and repetitive tasks that give value
+  immediately. This shows the team the advantages of automations.
+- **Collaborate**: Include all stakeholders in the automation process. These are
+  developers, testers, QAs, product managers, and operations teams. Then all
+  persons agree with the work and support it.
+- **Enforce standards in tooling, not in documents**: Written conventions change
+  over time. Make each important convention into a check that can fail. Use lint
+  rules, including rules for each layer, for example "page objects do not call
+  the API". Also use complexity and size limits, a duplication check, type
+  checks, and zero warnings. Run these checks in a pre-commit hook and in CI. Do
+  not increase a limit to let a change pass. Divide the code into smaller parts
+  instead. Keep the written guide short. Use it only to explain _why_ each gate
+  is necessary.
+- **AI agents need gates more than people do**: An agent obeys a check that
+  fails better than a paragraph of rules. Run lint, type, and duplication checks
+  after each edit by an agent. Keep the instructions for agents short. Refer the
+  agents to the gates. Do not write the rules again in the instructions.
+- **Version control**: Keep automation scripts, configurations, and
+  documentation in a version control system, for example Git. Then you can
+  record changes, work together, and find the source of each change.
+- **Continuous integration**: Put automations into the CI/CD pipeline. Automate
+  the tests, deployments, and monitoring. Then you can examine changes and
+  release them quickly.
+- **Feedback loop**: Collect feedback from users, stakeholders, and team
+  members. Use it to find areas to improve and to make the automations better
+  over time.
+- **Documentation**: Write documentation for automation scripts, configurations,
+  and processes. Then all persons have the knowledge, and new team members can
+  start quickly.
+- **Training**: Give team members training and support for the use and
+  maintenance of automations. Make sure that all persons have the necessary
+  skills and knowledge.
+- **Monitoring and alerting**: Monitor the performance of automations and send
+  alerts when they fail. Then you can find failures and correct problems
+  quickly.
+- **Security**: Make automations secure. Obey the best practices for
+  authentication, authorization, encryption, and data protection.
 
 ## 3.4 Challenges and considerations
 
-While automations offer numerous benefits, they also present challenges and
-considerations that teams need to address to ensure successful implementation.
-Some common challenges and considerations include:
+Automations have many advantages. But they also have problems that teams must
+solve to be successful. Common problems and considerations are:
 
-- **Maintenance**: Automations require ongoing maintenance, updates, and
-  enhancements to remain effective and reliable. Teams need to allocate time and
-  resources for maintaining automations.
-- **Complexity**: Automations can become complex and difficult to manage,
-  especially as they scale across multiple environments, platforms, and
-  configurations. Teams need to design automations with simplicity and
-  maintainability in mind.
-- **Tool selection**: Choosing the right tools for automations can be
-  challenging, given the wide range of options available. Teams need to evaluate
-  tools carefully and select those that best meet their requirements.
-- **Skill gap**: Implementing automations requires specialized skills and
-  knowledge in areas such as scripting, coding, testing, and infrastructure.
-  Teams need to invest in training and upskilling to bridge skill gaps.
-- **Integration**: Integrating automations with existing systems, tools, and
-  processes can be complex and time-consuming. Teams need to plan and coordinate
-  integration efforts effectively.
-- **Dependencies**: Automations may have dependencies on external systems, APIs,
-  or services, which can introduce risks and dependencies. Teams need to
-  identify and manage dependencies to ensure the reliability of automations.
-- **Testing**: Automations themselves need to be tested to ensure that they
-  function as intended and provide accurate results. Teams need to establish
-  testing practices for automations to validate their correctness and
-  reliability.
-- **Compliance**: Automations need to comply with regulatory requirements,
-  security standards, and organizational policies. Teams need to ensure that
-  automations meet compliance standards and do not introduce risks or
-  vulnerabilities.
-- **Cost**: Implementing and maintaining automations can incur costs related to
-  tools, infrastructure, training, and resources. Teams need to budget and plan
-  for automation costs to ensure sustainability and ROI.
-- **Culture**: Shifting to a culture of automations requires a mindset change
-  and a commitment to continuous improvement. Teams need to foster a culture of
-  learning, experimentation, and collaboration to drive successful automation
-  initiatives.
+- **Maintenance**: Automations need regular maintenance and updates. Without
+  them, the automations are not effective or reliable. Teams must give time and
+  resources to this maintenance.
+- **Complexity**: Automations can become complex and difficult to manage. This
+  occurs mostly when they grow across many environments, platforms, and
+  configurations. Teams must design automations to be simple and easy to
+  maintain.
+- **Tool selection**: There are many tools, thus it is difficult to select the
+  correct ones. Teams must examine tools carefully. They must select the tools
+  that agree best with their requirements.
+- **Skill gap**: Automations need special skills and knowledge. Examples are
+  scripts, code, tests, and infrastructure. Teams must invest in training to
+  close skill gaps.
+- **Integration**: It can be complex and slow to connect automations to current
+  systems, tools, and processes. Teams must plan and coordinate this work
+  carefully.
+- **Dependencies**: Automations can depend on external systems, APIs, or
+  services. These dependencies add risk. Teams must find and manage the
+  dependencies to keep the automations reliable.
+- **Testing**: You must also test the automations. A test that cannot fail is
+  worse than no test, because it looks like coverage. Do these practical checks:
+  - **Mutation tests** (for example Stryker, PIT) change the code. They show
+    which tests do not find the change.
+  - **Strict, type-aware lint** finds promises and assertions that the code does
+    not await. These assertions never run.
+  - **Make each new test fail one time** intentionally before you trust it.
+  - **Examine negative assertions** ("is hidden", "has no items"). Make sure
+    that they fail when the element is there.
+- **Flaky tests**: Correct the cause, not the symptom. Some common causes are
+  actions before the page is interactive, and waits for "network idle". Other
+  causes are listeners that the test adds after the action, and reads of
+  eventually consistent data without polling. Put a test in quarantine only with
+  an owner and an end date. Count the failures that the quarantine hides.
+  Measure your retry policy. Do not guess its effect.
+- **Compliance**: Automations must obey regulations, security standards, and the
+  policies of the organization. Teams must make sure that automations obey these
+  standards and do not add risks or vulnerabilities.
+- **Cost**: Automations have costs for tools, infrastructure, training, and
+  people. Teams must make a budget and a plan for these costs. Then the
+  automations can continue and give a return on the investment.
+- **Culture**: A culture of automation needs a change of mindset and a
+  commitment to continuous improvement. Teams must make a culture where people
+  learn, try new things, and work together.
+
+## 3.5 From "helpers" to "roles": the structure of automation code
+
+Test code is production code for your confidence. Give it an architecture with a
+small number of clear roles. Use lint to keep the roles separate.
+
+- **Gateways call**: Use one class for each service base URL, and one method for
+  each endpoint. A gateway decides what an empty answer means (for example
+  `null` on 404). A gateway never selects test data.
+- **Finders pick**: Use one class for each topic. A finder gets a list of
+  candidates through a gateway and selects the first candidate that is correct.
+  Keep the loop in one shared helper.
+- **Predicates judge**: Predicates are pure functions. They answer one question:
+  "Is this candidate correct?". They do not send requests. Thus they are easy to
+  test and to use again.
+- **Builders make**: When no candidate is correct, build the data through the
+  API. Do not search more.
+- **Page objects and components act**: Use one page object for each route. Use
+  components that you can use again for shared parts, for example the header,
+  filters, and product cards. Use composition, not a base page class.
+- **Tests assert**: Keep the assertions in the test body. Do not use conditional
+  assertions. Put the conditions in the data selection, not in `expect`.
+
+Get types from the code. For example, get the locator types from the selector
+objects. Do not keep copies that you write manually, because these copies become
+different from the code over time.
