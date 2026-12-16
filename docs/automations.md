@@ -296,3 +296,26 @@ Some common challenges and considerations include:
   and a commitment to continuous improvement. Teams need to foster a culture of
   learning, experimentation, and collaboration to drive successful automation
   initiatives.
+
+## 3.5 From "helpers" to "roles": structuring automation code
+
+Test code is production code for your confidence. Give it an architecture with a
+few clear roles, and let lint keep the roles apart.
+
+- **Gateways call**: one class per service base URL, one method per endpoint. A
+  gateway decides what an empty answer means (for example `null` on 404). It
+  never chooses test data.
+- **Finders pick**: one class per topic. A finder lists candidates through a
+  gateway and picks the first match. Keep the loop in one shared helper.
+- **Predicates judge**: pure functions that answer "does this candidate fit?".
+  They make no requests, so they are easy to test and to reuse.
+- **Builders make**: when no candidate fits, build the data through the API
+  instead of searching harder.
+- **Page objects and components act**: one page object per route, reusable
+  components for shared parts (header, filters, product cards). Prefer
+  composition to a base page class.
+- **Tests assert**: assertions stay in the test body, with no conditional
+  assertions. Branch in data selection, not in `expect`.
+
+Derive types from the code (for example locator types from the selector objects)
+instead of keeping hand-written copies that drift.
