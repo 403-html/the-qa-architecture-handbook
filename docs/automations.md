@@ -224,8 +224,13 @@ practices for implementing automations:
 - **Collaborate**: Involve all stakeholders, including developers, testers, QAs,
   product managers, and operations teams, in the automation process to ensure
   alignment and buy-in.
-- **Standardize**: Establish coding standards, naming conventions, and best
-  practices for automations to ensure consistency and maintainability.
+- **Enforce standards in tooling, not in documents**: Written conventions drift.
+  Turn each convention you care about into a check that fails: lint rules
+  (including rules for each layer, such as "page objects do not call the API"),
+  complexity and size limits, a duplication check, type checks, and zero allowed
+  warnings. Run them in a pre-commit hook and in CI. Do not raise a limit to
+  make a change pass; split the code instead. Keep the written guide short and
+  let it explain _why_ each gate exists.
 - **Version control**: Store automation scripts, configurations, and
   documentation in version control systems, such as Git, to track changes,
   collaborate, and ensure traceability.
