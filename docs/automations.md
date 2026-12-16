@@ -276,10 +276,15 @@ Some common challenges and considerations include:
 - **Dependencies**: Automations may have dependencies on external systems, APIs,
   or services, which can introduce risks and dependencies. Teams need to
   identify and manage dependencies to ensure the reliability of automations.
-- **Testing**: Automations themselves need to be tested to ensure that they
-  function as intended and provide accurate results. Teams need to establish
-  testing practices for automations to validate their correctness and
-  reliability.
+- **Testing**: Automations themselves need to be tested. A test that cannot fail
+  is worse than no test, because it looks like coverage. Practical checks:
+  - **Mutation testing** (for example Stryker, PIT) changes the code and shows
+    which tests do not notice.
+  - **Strict, type-aware lint** finds promises and assertions that are never
+    awaited, and so never run.
+  - **Make each new test fail once** on purpose before you trust it.
+  - **Review negative assertions** ("is hidden", "has no items"): check that
+    they can fail when the element exists.
 - **Compliance**: Automations need to comply with regulatory requirements,
   security standards, and organizational policies. Teams need to ensure that
   automations meet compliance standards and do not introduce risks or

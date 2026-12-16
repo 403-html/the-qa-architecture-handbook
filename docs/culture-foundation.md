@@ -148,7 +148,17 @@ processes and products.
 ### Examples of Metrics
 
 - **Defect Density**: Number of defects found in a specific period or project.
-- **Test Coverage**: Percentage of code covered by automated tests.
+- **Test Coverage**: Percentage of code that automated tests run. On its own,
+  coverage only shows what ran, not what was checked, and AI agents can reach
+  100% with tests that assert almost nothing. Read it together with:
+  - **Mutation score**: the share of deliberate code changes (mutants) that
+    make at least one test fail. It shows what the tests really check.
+  - **Lint and complexity gates**: custom rules that keep code and tests small
+    and reject test smells (assertions that never run, checks that cannot
+    fail, copy-pasted setup).
+
+  Gate coverage on changed code, run mutation testing on changed code, and
+  fail the build on the lint rules. Use all three together.
 - **Code Churn**: Rate of change in code over time.
 - **Code Complexity**: Complexity of the codebase.
 - **Performance Metrics**: Response time, throughput, error rates, etc.
