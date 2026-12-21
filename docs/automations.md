@@ -324,3 +324,138 @@ small number of clear roles. Use lint to keep the roles separate.
 Get types from the code. For example, get the locator types from the selector
 objects. Do not keep copies that you write manually, because these copies become
 different from the code over time.
+
+### 3.5.1 Example: one user, three roles
+
+This example shows how the roles operate together. A test needs a user with the
+administrator role. The gateway calls the API, the builder makes the user, and
+the test asserts. The examples use TypeScript and Playwright, but the roles are
+the same in other languages and tools.
+
+**Listing 3-1.** The gateway calls the API
+
+```typescript
+export type NewUser = { name: string; role: "member" | "admin" };
+export type User = NewUser & { id: string };
+
+export class UsersGateway {
+  constructor(private readonly baseUrl: string) {}
+
+  async find(id: string): Promise<User | null> {
+    const response = await fetch(`${this.baseUrl}/users/${id}`);
+    return response.status === 404 ? null : this.read(response);
+  }
+
+  async create(user: NewUser): Promise<User> {
+    const response = await fetch(`${this.baseUrl}/users`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(user),
+    });
+    return this.read(response);
+  }
+
+  private async read(response: Response): Promise<User> {
+    if (!response.ok) throw new Error(`${response.status} ${response.url}`);
+    return (await response.json()) as User;
+  }
+}
+```
+
+The gateway decides what each answer means. An unknown user is a usual result,
+thus `find` returns `null`. All other failures cause an error that shows the
+status and the URL. The gateway uses `fetch` and does not start a browser.
+
+**Listing 3-2.** The builder makes the data
+
+```typescript
+export class UserBuilder {
+  private user: NewUser = { name: "Test User", role: "member" };
+
+  constructor(private readonly users: UsersGateway) {}
+
+  withName(name: string): this {
+    this.user.name = name;
+    return this;
+  }
+
+  asAdmin(): this {
+    this.user.role = "admin";
+    return this;
+  }
+
+  build(): Promise<User> {
+    return this.users.create(this.user);
+  }
+}
+```
+
+The builder has a safe default for each field. Thus a test writes only the
+values that are important for its result.
+
+**Listing 3-3.** The test asserts
+
+```typescript
+import { test as base, expect } from "@playwright/test";
+
+const test = base.extend<{ newUser: UserBuilder }>({
+  newUser: async ({}, use) => {
+    const users = new UsersGateway("https://test.example.com/api");
+    await use(new UserBuilder(users));
+  },
+});
+
+test("the profile shows the administrator role", async ({ page, newUser }) => {
+  const user = await newUser.withName("Ada").asAdmin().build();
+
+  await page.goto(`https://test.example.com/users/${user.id}`);
+
+  await expect(page.getByTestId("user-role")).toHaveText("Administrator");
+});
+```
+
+The fixture connects the roles, and each test gets a new builder. The test body
+has only three steps: arrange, act, and assert.
+
+### 3.5.2 Shared code
+
+Some code is useful for more than one test suite. Share it intentionally:
+
+- **Selectors**: Keep the test IDs in one location, and let the application and
+  the tests import them. When a developer changes an ID, the tests get the same
+  change.
+- **Utilities**: Put custom matchers, builders, and gateways in a package when a
+  second project needs them. Give the package versions, an owner, and its own
+  tests. Do not make the package before the second project exists.
+
+## 3.6 Select a pattern for test code
+
+Section 3.5 gives each part of the code a role. A pattern decides how a test
+describes the actions of the user. Table 3-1 compares four common patterns.
+
+**Table 3-1.** Patterns for test code
+
+<!-- markdownlint-disable MD013 -->
+
+| Pattern                               | Main idea                                                                              | Use it when                                               | Be careful                                               |
+| ------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------- |
+| **Page Object Model**                 | One object for each page or component. It contains the locators and the actions.       | Many tests use the same pages.                            | Large objects and base classes are difficult to change.  |
+| **App Actions**                       | Commands that extend the test framework, for example custom commands in Cypress.       | The suite is small, and one team owns it.                 | You must know the framework to debug a command.          |
+| **Behavior-Driven Development (BDD)** | Scenarios in plain language (Gherkin). Code runs each step.                            | Product or business people write or review the scenarios. | The step layer is only a cost if only engineers read it. |
+| **Action Sequence**                   | Functions for the steps of a user flow. They use the native commands of the framework. | Long flows go through many pages.                         | Without clear rules, people write the same action again. |
+
+<!-- markdownlint-enable MD013 -->
+
+Start with page objects and composition, as section 3.5 recommends. Then use
+these rules to decide if you need more:
+
+- **Add action sequences for long flows.** A sequence such as "buy a product as
+  a guest" calls the page objects in the correct order. It does not contain
+  locators.
+- **Add BDD for collaboration, not for structure.** The value comes from the
+  discussion about the scenarios. If this discussion does not occur, write usual
+  tests with clear names.
+- **Use one primary pattern in each suite.** When patterns mix without a rule,
+  people do not know where to put new code.
+- **Let the pattern grow with the suite.** Ten tests do not need the structure
+  of a thousand tests. Add a layer when you see the same code in many tests.

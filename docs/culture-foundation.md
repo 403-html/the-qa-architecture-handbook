@@ -150,7 +150,8 @@ can monitor the health of processes and products.
 - **Test Coverage**: The percentage of code that automated tests run. Coverage
   alone shows only which code ran. It does not show which code the tests
   checked. AI agents can get 100% coverage with tests that check almost nothing.
-  Thus, use coverage together with these metrics:
+  Too many mocks cause a similar problem: the tests pass, but they do not show
+  how the real system operates. Thus, use coverage together with these metrics:
 
   - **Mutation score**: The percentage of intentional code changes (mutants)
     that cause one or more tests to fail. It shows what the tests really check.

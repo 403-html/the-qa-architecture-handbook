@@ -179,6 +179,7 @@ and decreases the work to maintain them.
 efficiently.
 
 - **Key Considerations:**
+
   - **Data Generation:** Use tools and techniques that make realistic test data.
   - **Data Masking:** Hide or anonymize sensitive data to protect it.
   - **Data Subsetting:** Make smaller datasets that represent the full data.
@@ -192,6 +193,50 @@ efficiently.
   - **Fresh over persistent:** When you use the same seeds in many runs, you
     save time. But data such as stock and prices changes. Use fresh seeds,
     unless you can make sure that the old seeds are correct before each run.
+  - **Dedicated test accounts:** Use email addresses and phone numbers that
+    exist only for tests. Do not use the accounts of real users or employees.
+  - **Automatic cleanup:** Remove the test data after each run. Also run a
+    scheduled cleanup, because a run that stops early leaves data behind.
+  - **Email, SMS, and one-time passwords (OTP):** Select the first option that
+    your system supports:
+    1. Read the code or the message through an API of your test environment.
+       Make sure that this API is not available in production.
+    2. Send the messages to a mock inbox, for example Inbucket or Mailpit.
+    3. Use the API of a real provider, for example Gmail or Twilio. This option
+       is the slowest, and it depends on an external system.
+
+  Section [3.5.1](./automations.md#351-example-one-user-three-roles) shows how
+  test code makes its own data.
+
+**Access to Protected Environments:** Many test environments are behind an
+identity-aware proxy (IAP). The proxy examines the identity of each request
+before the request gets to the application. Automated tests have no person who
+can log in. Thus the pipeline must give them an identity. Table 2-1 shows the
+steps for Google Cloud IAP and the owner of each step.
+
+**Table 2-1.** Access through Google Cloud IAP
+
+<!-- markdownlint-disable MD013 -->
+
+| Step | Action                                                                              | Owner         |
+| ---- | ----------------------------------------------------------------------------------- | ------------- |
+| 1    | Make a service account for the tests. Give it access to the protected application.  | SRE or DevOps |
+| 2    | Connect the CI system to the service account with Workload Identity Federation.     | SRE or DevOps |
+| 3    | Get an ID token. Use the OAuth client ID of the proxy as the audience of the token. | Pipeline      |
+| 4    | Send the token in the `Proxy-Authorization` header as `Bearer <token>`.             | Test code     |
+
+<!-- markdownlint-enable MD013 -->
+
+- **Key Considerations:**
+  - **Do not store keys:** With Workload Identity Federation, the pipeline does
+    not need a service account key. A key that does not exist cannot leak.
+  - **Keep the two identities separate:** `Proxy-Authorization` is for the
+    proxy. `Authorization` stays available for the user of the application.
+  - **Send the token only to your application:** In browser tests, add the
+    header only to requests for the protected origin. If you add it to all
+    requests, third-party services also get the token.
+  - **Plan for the end of the token:** An ID token is valid for one hour. Get a
+    new token for each pipeline job, and do not write the token to the logs.
 
 **Disaster Recovery and Business Continuity:** Prepare for unexpected events and
 respond to them. This decreases downtime and protects important data. It also
