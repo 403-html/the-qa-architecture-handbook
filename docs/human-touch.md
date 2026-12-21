@@ -52,7 +52,10 @@ for good exploratory testing:
 - **Use your automation tools again**: Seed scripts, test users, and network
   capture scripts make exploratory sessions faster and repeatable. For example,
   use them when you compare analytics events between an old frontend and a new
-  frontend.
+  frontend. The builders from section
+  [3.5.1](./automations.md#351-example-one-user-three-roles) are also useful
+  here. A tester can make a user with a specific role or state quickly, and use
+  the session time to explore.
 
 #### Usability testing
 
